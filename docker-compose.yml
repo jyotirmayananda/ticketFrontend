@@ -1,0 +1,17 @@
+version: '3.9'
+services:
+  frontend:
+    build: .
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+  backend:
+    build: ./backend
+    environment:
+      - MONGO_URL=mongodb+srv://webco9tech26:Jyoti@1998@cluster0.pw0m3qz.mongodb.net/helpdesk?retryWrites=true&w=majority&appName=Cluster0
+      - JWT_SECRET=devsecret
+    ports:
+      - "3000:3000"
+
+
